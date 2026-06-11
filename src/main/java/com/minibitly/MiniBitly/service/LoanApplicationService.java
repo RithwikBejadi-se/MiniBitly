@@ -36,6 +36,10 @@ public class LoanApplicationService {
 
             Loan loan = new Loan();
 
+            if (loanRepository.findByBankNameAndBorrowerName(bankName, borrowerName).isPresent()) {
+                return "Loan already exists for " + borrowerName + " with " + bankName;
+            }
+
             loan.setBankName(bankName);
             loan.setBorrowerName(borrowerName);
             loan.setTenure(tenure);
@@ -44,8 +48,6 @@ public class LoanApplicationService {
             loan.setPayableAmount(payableAmount);
             loan.setPrincipal(principal);
             loan.setEmi(emi);
-
-            loanRepository.save(loan);
 
             loanRepository.save(loan);
             return "Loan created for " + borrowerName + " with " + bankName;
@@ -63,8 +65,6 @@ public class LoanApplicationService {
             payment.setBorrowerName(borrowerName);
             payment.setEmiNumber(emiNo);
             payment.setLumpSumAmount(lumpSumAmount);
-
-            paymentRepository.save(payment);
 
             paymentRepository.save(payment);
             return "Payment recorded for " + borrowerName;
